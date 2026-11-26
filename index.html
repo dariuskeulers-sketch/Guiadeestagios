@@ -1,0 +1,2052 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="carbon">
+  <title>Onde a Engenharia e a Ética se Encontram — Guia de Estágios UFSC Blumenau</title>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Carbon) */
+      --background: #ffffff;
+      --surface-container-low: #f4f4f4;
+      --surface-container: #f4f4f4;
+      --surface-container-high: #e0e0e0;
+
+      /* Ink */
+      --on-surface: #161616;
+      --on-surface-variant: #525252;
+
+      /* Rules */
+      --outline: #8d8d8d;
+      --outline-variant: #e0e0e0;
+
+      /* Accents */
+      --primary: #0f62fe;
+      --on-primary: #ffffff;
+      --primary-container: #d0e2ff;
+      --on-primary-container: #161616;
+      --secondary: #6f6f6f;
+      --tertiary: #198038;
+      --error: #da1e28;
+      --on-error: #ffffff;
+
+      /* Semantic container tokens (Carbon-harmonized industrial blue, sustainable green, steel gray) */
+      --success-container: #defbe6;
+      --on-success-container: #0e6027;
+      --steel-surface: #edf2f7;
+      --steel-ink: #394652;
+      --steel-border: #8d99a6;
+
+      /* Data series */
+      --data-1: #0f62fe;
+      --data-2: #6929c4;
+      --data-3: #005d5d;
+      --data-4: #9f1853;
+      --data-context: #8d8d8d;
+
+      /* Fonts */
+      --font-headline: 'IBM Plex Sans', sans-serif;
+      --font-body: 'IBM Plex Sans', sans-serif;
+      --font-label: 'IBM Plex Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.25rem;
+      --rounded-full: 0.75rem;
+
+      /* Style effects */
+      --shadow-1: 0 2px 6px rgb(0 0 0 / 0.1);
+      --shadow-2: 0 4px 12px rgb(0 0 0 / 0.12);
+      --rule: 1px solid var(--outline-variant);
+      --field-rule: 1px solid var(--outline);
+      --indicator: 2px solid var(--primary);
+      --indicator-green: 3px solid var(--tertiary);
+      --indicator-steel: 3px solid var(--steel-ink);
+      --indicator-blue: 3px solid var(--primary);
+
+      /* Shared tokens */
+      --positive: #198038;
+      --warning: #b28600;
+      --focus: #0f62fe;
+
+      /* Type scale (Dashboard / Data Explorer) */
+      --display-size: clamp(1.85rem, 1.35rem + 1.8vw, 2.75rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.55vw, 1.625rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1240px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Carbon Typography Helpers */
+    .label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+      display: block;
+    }
+
+    .headline {
+      font-family: var(--font-headline);
+      font-weight: 300;
+      letter-spacing: 0;
+      line-height: 1.15;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .headline strong {
+      font-weight: 600;
+    }
+
+    .section-head {
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-sm);
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 300;
+      line-height: 1.2;
+      margin: 0;
+    }
+    .section-title strong {
+      font-weight: 600;
+    }
+
+    /* Institutional Header */
+    .ufsc-header {
+      border-top: 4px solid var(--primary);
+      border-bottom: var(--rule);
+      padding-top: var(--space-md);
+      padding-bottom: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .header-meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-sm);
+    }
+
+    .status-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .tag-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      height: 24px;
+      padding: 0 var(--space-sm);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 500;
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .tag-pill--green {
+      background-color: var(--success-container);
+      color: var(--on-success-container);
+    }
+
+    .tag-pill--steel {
+      background-color: var(--steel-surface);
+      color: var(--steel-ink);
+    }
+
+    .header-main {
+      display: grid;
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .header-title-block h1 {
+      font-size: var(--display-size);
+      margin-bottom: var(--space-sm);
+    }
+
+    .header-subtitle {
+      font-size: var(--subhead-size);
+      font-weight: 400;
+      color: var(--on-surface-variant);
+      margin: 0;
+      max-width: 56ch;
+    }
+
+    .ficha-tecnica {
+      background-color: var(--surface-container);
+      border-left: var(--indicator);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .ficha-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-sm) var(--space-md);
+    }
+
+    .ficha-item {
+      border-top: var(--rule);
+      padding-top: var(--space-xs);
+    }
+
+    .ficha-value {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      margin-top: 2px;
+      display: block;
+    }
+
+    /* Overview & Analytics Grid */
+    .overview-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+
+    .objective-panel {
+      background-color: var(--surface-container);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .objective-panel p {
+      margin: 0;
+      color: var(--on-surface);
+      max-width: 65ch;
+    }
+
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .kpi-tile {
+      background-color: var(--background);
+      border: var(--rule);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .kpi-tile--primary {
+      border-bottom: var(--indicator);
+    }
+
+    .kpi-tile--green {
+      border-bottom: 2px solid var(--tertiary);
+    }
+
+    .kpi-value {
+      font-family: var(--font-label);
+      font-weight: 300;
+      font-size: 1.75rem;
+      line-height: 1.1;
+      color: var(--on-surface);
+    }
+
+    .kpi-caption {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+
+    .chart-panel {
+      background-color: var(--surface-container);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .chart-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+
+    .chart-title {
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      margin: 0 0 var(--space-xs) 0;
+    }
+
+    .chart-container {
+      position: relative;
+      min-height: 290px;
+      width: 100%;
+      background-color: var(--background);
+      border: var(--rule);
+      padding: var(--space-md);
+    }
+
+    /* Filter Toolbar */
+    .filter-toolbar {
+      background-color: var(--surface-container);
+      padding: var(--space-md);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: end;
+      border-bottom: var(--rule);
+    }
+
+    .filter-controls-left {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .tab-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.875rem;
+      font-weight: 500;
+      border-radius: 0;
+      border: 1px solid transparent;
+      cursor: pointer;
+      background-color: var(--background);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .btn--filter {
+      border: 1px solid var(--outline-variant);
+      background-color: var(--background);
+      color: var(--on-surface);
+    }
+    .btn--filter:hover {
+      background-color: var(--surface-container-high);
+    }
+    .btn--filter.is-active {
+      background-color: var(--background);
+      color: var(--primary);
+      font-weight: 600;
+      border-color: var(--outline-variant);
+      border-bottom: 2px solid var(--primary);
+    }
+
+    .btn--primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-sm) var(--space-lg);
+    }
+    .btn--primary:hover {
+      background-color: color-mix(in srgb, var(--primary), var(--on-surface) 22%);
+    }
+
+    .btn--secondary {
+      background-color: var(--background);
+      color: var(--primary);
+      border: 1px solid var(--primary);
+    }
+    .btn--secondary:hover {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .btn--ghost {
+      background-color: transparent;
+      color: var(--primary);
+      border: 1px solid var(--outline-variant);
+    }
+    .btn--ghost:hover {
+      background-color: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+
+    .btn--saved-active {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      border: 1px solid var(--primary);
+      font-weight: 600;
+    }
+
+    .search-field {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      min-width: 240px;
+      flex: 1 1 260px;
+    }
+
+    .carbon-input {
+      height: 44px;
+      padding: 0 var(--space-md);
+      background-color: var(--background);
+      color: var(--on-surface);
+      border: none;
+      border-bottom: var(--field-rule);
+      border-radius: 0;
+      font-size: 0.9375rem;
+      width: 100%;
+    }
+    .carbon-input:focus {
+      outline: 2px solid var(--focus);
+      outline-offset: -2px;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+
+    .results-summary {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-sm) 0;
+    }
+
+    /* Company Cards Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(460px, 100%), 1fr));
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .company-card {
+      background-color: var(--surface-container);
+      display: flex;
+      flex-direction: column;
+      border-top: var(--indicator-blue);
+      transition: background-color var(--dur-short) var(--ease-out);
+    }
+    .company-card[data-area="textil"] {
+      border-top: var(--indicator-green);
+    }
+    .company-card[data-area="materiais"] {
+      border-top: var(--indicator-steel);
+    }
+    .company-card[data-area="automacao"] {
+      border-top: var(--indicator-blue);
+    }
+
+    .card-wrapper {
+      container-type: inline-size;
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .card-top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .card-meta-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .card-location {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .bookmark-btn {
+      min-height: 44px;
+      min-width: 44px;
+      padding: 0 var(--space-sm);
+      background-color: var(--background);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-size: 0.75rem;
+      font-family: var(--font-label);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .bookmark-btn:hover {
+      background-color: var(--surface-container-high);
+    }
+    .bookmark-btn.is-saved {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+
+    .company-name {
+      font-family: var(--font-headline);
+      font-size: 1.375rem;
+      font-weight: 600;
+      margin: 0;
+      color: var(--on-surface);
+      line-height: 1.2;
+    }
+
+    .company-summary {
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+    }
+
+    /* Stat Badges inside Card */
+    .stat-badges-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    @container (max-width: 440px) {
+      .stat-badges-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .stat-badge {
+      background-color: var(--background);
+      border: var(--rule);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .stat-badge-value {
+      font-family: var(--font-label);
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+
+    .stat-badge-label {
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+      line-height: 1.3;
+    }
+
+    .expand-toggle {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--background);
+      color: var(--primary);
+      border: 1px solid var(--outline-variant);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .expand-toggle:hover {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .expand-toggle[aria-expanded="true"] {
+      border-bottom: 2px solid var(--primary);
+      color: var(--on-surface);
+    }
+
+    /* Expandable 4-Pillar Content */
+    .card-details {
+      display: none;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-sm);
+      padding-top: var(--space-xs);
+    }
+    .card-details.is-open {
+      display: grid;
+    }
+
+    @container (max-width: 480px) {
+      .card-details {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .pillar-box {
+      background-color: var(--background);
+      border: var(--rule);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .pillar-head {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding-bottom: var(--space-xs);
+      border-bottom: var(--rule);
+    }
+    .pillar-head--eco { color: var(--tertiary); }
+    .pillar-head--soc { color: var(--steel-ink); }
+    .pillar-head--life { color: var(--on-surface); }
+    .pillar-head--career { color: var(--primary); }
+
+    .pillar-text {
+      margin: 0;
+      font-size: 0.875rem;
+      color: var(--on-surface);
+      line-height: 1.5;
+    }
+
+    /* Comparison Table */
+    .table-scroll {
+      overflow-x: auto;
+      border: var(--rule);
+      background-color: var(--background);
+    }
+
+    .carbon-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.875rem;
+    }
+
+    .carbon-table th {
+      background-color: var(--surface-container-high);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: var(--space-md);
+      border-bottom: var(--rule);
+      white-space: nowrap;
+    }
+
+    .carbon-table td {
+      padding: var(--space-md);
+      border-bottom: var(--rule);
+      vertical-align: top;
+      color: var(--on-surface);
+    }
+
+    .carbon-table tbody tr:nth-child(even) {
+      background-color: var(--surface-container-low);
+    }
+
+    .carbon-table tbody tr.is-selected-row {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .mono-cell {
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+    }
+
+    /* Interactive Decision Criteria & Planner */
+    .criteria-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .criteria-list {
+      background-color: var(--surface-container);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .criteria-item {
+      background-color: var(--background);
+      border: var(--rule);
+      padding: var(--space-md);
+      display: flex;
+      gap: var(--space-md);
+      align-items: flex-start;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .criteria-item:hover {
+      background-color: var(--surface-container-low);
+    }
+    .criteria-item.is-checked {
+      border-left: 3px solid var(--primary);
+    }
+
+    .criteria-checkbox {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .criteria-title {
+      font-weight: 600;
+      color: var(--on-surface);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .criteria-desc {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      display: block;
+    }
+
+    .planner-summary {
+      background-color: var(--surface-container);
+      padding: var(--space-lg);
+      border-top: var(--indicator);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .match-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .match-item {
+      background-color: var(--background);
+      border: var(--rule);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .inline-feedback {
+      background-color: var(--background);
+      border-left: 3px solid var(--tertiary);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.875rem;
+      color: var(--on-surface);
+      display: none;
+    }
+    .inline-feedback.is-visible {
+      display: block;
+    }
+
+    /* Conclusion & Sources */
+    .conclusion-panel {
+      background-color: var(--surface-container);
+      border-left: 4px solid var(--tertiary);
+      padding: var(--space-xl);
+      display: grid;
+      grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .conclusion-prose p {
+      margin: 0 0 var(--space-md) 0;
+      max-width: 65ch;
+      color: var(--on-surface);
+    }
+    .conclusion-prose p:last-child {
+      margin-bottom: 0;
+    }
+
+    .conclusion-pillars {
+      background-color: var(--background);
+      border: var(--rule);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .sources-footer {
+      border-top: var(--rule);
+      padding-top: var(--space-md);
+      padding-bottom: var(--space-xl);
+      display: grid;
+      gap: var(--space-sm);
+      color: var(--on-surface-variant);
+      font-size: 0.8125rem;
+    }
+
+    .empty-state {
+      background-color: var(--surface-container);
+      border: var(--rule);
+      padding: var(--space-xl);
+      text-align: left;
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 960px) {
+      .header-main,
+      .overview-grid,
+      .criteria-layout,
+      .conclusion-panel {
+        grid-template-columns: 1fr;
+      }
+      .filter-toolbar {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .ficha-grid,
+      .kpi-strip {
+        grid-template-columns: 1fr;
+      }
+      .cards-grid {
+        grid-template-columns: 1fr;
+      }
+      .conclusion-panel {
+        padding: var(--space-lg);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- CABEÇALHO OFICIAL UFSC BLUMENAU -->
+    <header class="ufsc-header">
+      <div class="header-meta-bar">
+        <span class="label">UFSC BLUMENAU · GUIA INTERATIVO DE ESTÁGIOS EM ENGENHARIA</span>
+        <div class="status-strip">
+          <span class="tag-pill tag-pill--green">Área Têxtil (4)</span>
+          <span class="tag-pill tag-pill--steel">Área de Materiais (3)</span>
+          <span class="tag-pill">Controle e Automação (3)</span>
+        </div>
+      </div>
+
+      <div class="header-main">
+        <div class="header-title-block">
+          <h1 class="headline">Onde a <strong>Engenharia</strong> e a <strong>Ética</strong> se Encontram</h1>
+          <p class="header-subtitle">Guia de estágios para quem quer transformar a sociedade através da profissão</p>
+        </div>
+
+        <aside class="ficha-tecnica" aria-label="Ficha Técnica da UFSC Blumenau">
+          <span class="label">Ficha Técnica · UFSC Blumenau</span>
+          <div class="ficha-grid">
+            <div class="ficha-item">
+              <span class="label">Disciplina</span>
+              <span class="ficha-value">Ética, Direitos Humanos e Diversidade Sociocultural</span>
+            </div>
+            <div class="ficha-item">
+              <span class="label">Docente</span>
+              <span class="ficha-value">Profª Azânia Mahin Romão Nogueira</span>
+            </div>
+            <div class="ficha-item">
+              <span class="label">Autoria Original</span>
+              <span class="ficha-value">Aline de Oliveira e Nathália Fernanda Maia Andrade Brandão</span>
+            </div>
+            <div class="ficha-item">
+              <span class="label">Instituição</span>
+              <span class="ficha-value">UFSC Blumenau</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </header>
+
+    <!-- SEÇÃO 1: NOSSO OBJETIVO & PAINEL DE INDICADORES -->
+    <section aria-labelledby="sec-objetivo">
+      <div class="section-head">
+        <h2 id="sec-objetivo" class="section-title">01. <strong>Nosso Objetivo</strong> e Panorama de Impacto</h2>
+        <span class="label">Indústria e Responsabilidade Social em Santa Catarina</span>
+      </div>
+
+      <div class="overview-grid">
+        <div class="objective-panel">
+          <div>
+            <span class="label" style="margin-bottom: var(--space-xs);">Propósito da Formação em Engenharia</span>
+            <p>A Engenharia não se limita ao desenvolvimento de produtos, processos e tecnologias. Ela desempenha papel fundamental na construção de uma sociedade mais justa, inclusiva e sustentável — considerando os impactos técnicos, sociais, humanos e ambientais de cada decisão.</p>
+            <p style="margin-top: var(--space-sm);">Escolher onde estagiar e desenvolver a trajetória profissional é uma forma concreta de posicionamento ético: ao buscar organizações comprometidas com práticas ambientais, direitos humanos e valorização dos trabalhadores, fortalecemos a transformação da indústria.</p>
+          </div>
+
+          <div class="kpi-strip">
+            <div class="kpi-tile kpi-tile--primary">
+              <span class="label">Empresas Mapeadas</span>
+              <span class="kpi-value" id="kpi-total-companies">10</span>
+              <span class="kpi-caption">3 grandes áreas da UFSC Blumenau</span>
+            </div>
+            <div class="kpi-tile kpi-tile--green">
+              <span class="label">Energia Renovável</span>
+              <span class="kpi-value">100%</span>
+              <span class="kpi-caption">Matriz elétrica renovável na Schulz S.A.</span>
+            </div>
+            <div class="kpi-tile">
+              <span class="label">Recirculação Hídrica</span>
+              <span class="kpi-value">98%</span>
+              <span class="kpi-caption">Água recirculada na ArcelorMittal Vega</span>
+            </div>
+            <div class="kpi-tile">
+              <span class="label">Desvio de Aterros</span>
+              <span class="kpi-value">91,6%</span>
+              <span class="kpi-caption">Resíduos desviados na Karsten (2024)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="chart-panel">
+          <div class="chart-header">
+            <div>
+              <h3 class="chart-title">Indicadores Quantitativos de Circularidade e Descarbonização (%)</h3>
+              <span class="label">Atualizado dinamicamente conforme o filtro de área selecionado</span>
+            </div>
+          </div>
+          <div class="chart-container" style="min-height: 300px;">
+            <canvas id="esg-metrics-chart" aria-label="Gráfico de indicadores percentuais de sustentabilidade e circularidade"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 2: EXPLORADOR INTERATIVO DAS 3 ÁREAS -->
+    <section aria-labelledby="sec-explorador">
+      <div class="section-head">
+        <h2 id="sec-explorador" class="section-title">02. <strong>Explorador de Empresas</strong> por Área de Engenharia</h2>
+        <span class="label">Cartões Expansíveis · Ecologia, Sociedade, Qualidade de Vida e Carreira</span>
+      </div>
+
+      <div class="filter-toolbar" role="region" aria-label="Filtros de áreas e busca">
+        <div class="filter-controls-left">
+          <div class="filter-group">
+            <span class="label">Filtrar por Área</span>
+            <div class="tab-row" role="tablist" aria-label="Áreas de Engenharia">
+              <button type="button" class="btn btn--filter is-active" id="filter-todas" onclick="setAreaFilter('todas')">Todas (10)</button>
+              <button type="button" class="btn btn--filter" id="filter-textil" onclick="setAreaFilter('textil')">Área Têxtil (4)</button>
+              <button type="button" class="btn btn--filter" id="filter-materiais" onclick="setAreaFilter('materiais')">Área de Materiais (3)</button>
+              <button type="button" class="btn btn--filter" id="filter-automacao" onclick="setAreaFilter('automacao')">Controle e Automação (3)</button>
+            </div>
+          </div>
+
+          <div class="search-field">
+            <label for="search-input" class="label">Buscar empresa, certificação ou prática</label>
+            <input type="text" id="search-input" class="carbon-input" placeholder="Ex.: ISO 14001, GPTW, Lixo Zero, Libras, HTLC…" oninput="handleSearchInput(this.value)">
+          </div>
+        </div>
+
+        <div class="toolbar-actions">
+          <button type="button" class="btn btn--ghost" id="btn-saved-only" onclick="toggleSavedOnly()">
+            <i data-lucide="bookmark" width="16" height="16" aria-hidden="true"></i>
+            <span>Salvas (<span id="saved-count-badge">0</span>)</span>
+          </button>
+          <button type="button" class="btn btn--secondary" id="btn-toggle-all" onclick="toggleExpandAll()">
+            Expandir todos
+          </button>
+        </div>
+      </div>
+
+      <div class="results-summary">
+        <span class="label" id="results-counter">Exibindo 10 de 10 empresas</span>
+        <span class="label">Clique em cada cartão para abrir os 4 pilares ou salve para comparar</span>
+      </div>
+
+      <div id="companies-grid" class="cards-grid"></div>
+    </section>
+
+    <!-- SEÇÃO 3: MATRIZ COMPARATIVA RÁPIDA -->
+    <section aria-labelledby="sec-matriz">
+      <div class="section-head">
+        <h2 id="sec-matriz" class="section-title">03. <strong>Matriz Comparativa</strong> de Compromissos ESG e Carreira</h2>
+        <span class="label">Visão Tabular das Empresas Filtradas</span>
+      </div>
+
+      <div class="table-scroll">
+        <table class="carbon-table">
+          <thead>
+            <tr>
+              <th>Empresa</th>
+              <th>Área</th>
+              <th>Ecologia e Certificações</th>
+              <th>Sociedade e Trabalhador</th>
+              <th>Diferencial de Carreira</th>
+            </tr>
+          </thead>
+          <tbody id="comparison-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 4: CRITÉRIOS DE ESCOLHA ÉTICA & PLANO DE ESTÁGIO -->
+    <section aria-labelledby="sec-criterios">
+      <div class="section-head">
+        <h2 id="sec-criterios" class="section-title">04. <strong>Critérios de Escolha</strong> para o Seu Estágio</h2>
+        <span class="label">Autoavaliação Ética e Cruzamento com as Empresas</span>
+      </div>
+
+      <div class="criteria-layout">
+        <div class="criteria-list" role="group" aria-label="Checklist de critérios éticos de estágio">
+          <span class="label">Marque os valores prioritários na sua decisão profissional</span>
+          <div id="criteria-container"></div>
+        </div>
+
+        <aside class="planner-summary" aria-label="Resumo do seu plano de estágio">
+          <div>
+            <span class="label">Painel de Afinidade e Estágios Salvos</span>
+            <h3 class="chart-title" style="margin-top: var(--space-xs);">Alinhamento com Seus Critérios</h3>
+          </div>
+
+          <div class="kpi-strip">
+            <div class="kpi-tile kpi-tile--primary">
+              <span class="label">Critérios Marcados</span>
+              <span class="kpi-value" id="criteria-count-val">0 / 6</span>
+              <span class="kpi-caption">Pilares selecionados</span>
+            </div>
+            <div class="kpi-tile kpi-tile--green">
+              <span class="label">Empresas Salvas</span>
+              <span class="kpi-value" id="saved-count-val">0</span>
+              <span class="kpi-caption">Favoritas para candidatura</span>
+            </div>
+          </div>
+
+          <div>
+            <span class="label" style="margin-bottom: var(--space-xs);">Empresas com maior aderência aos critérios marcados</span>
+            <div id="recommended-matches" class="match-list"></div>
+          </div>
+
+          <div id="planner-feedback" class="inline-feedback" role="status" aria-live="polite"></div>
+
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm);">
+            <button type="button" class="btn btn--primary" onclick="exportStudentGuide()">
+              <i data-lucide="download" width="16" height="16" aria-hidden="true"></i>
+              <span>Exportar meu roteiro (.txt)</span>
+            </button>
+            <button type="button" class="btn btn--ghost" id="btn-reset-planner" onclick="resetPlanner(this)">
+              Limpar escolhas
+            </button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 5: CONCLUSÃO & FONTES -->
+    <section aria-labelledby="sec-conclusao">
+      <div class="section-head">
+        <h2 id="sec-conclusao" class="section-title">05. <strong>Conclusão:</strong> Escolha Profissional e Impacto Social</h2>
+        <span class="label">Síntese Ética da Engenharia</span>
+      </div>
+
+      <div class="conclusion-panel">
+        <div class="conclusion-prose">
+          <p><strong>Escolher onde trabalhar é exercer responsabilidade social.</strong> Ao longo deste guia, fica evidente que a excelência técnica em Engenharia Têxtil, Engenharia de Materiais e Engenharia de Controle e Automação ganha pleno sentido quando integrada à proteção ambiental, à saúde do trabalhador, à diversidade sociocultural e à integridade ética.</p>
+          <p>Cada projeto de eficiência energética, redução de gases de efeito estufa, recirculação hídrica, logística reversa ou inclusão de pessoas com deficiência transforma indicadores industriais em dignidade humana e futuro sustentável. Como futuros engenheiros e engenheiras da UFSC Blumenau, questionar processos, exigir transparência e fortalecer organizações comprometidas com os direitos humanos é o caminho para transformar a sociedade através da profissão.</p>
+        </div>
+
+        <div class="conclusion-pillars">
+          <span class="label">4 Perguntas Antes de Assinar o Estágio</span>
+          <div class="ficha-item">
+            <span class="ficha-value">01. Impacto Ecológico</span>
+            <span class="kpi-caption">A empresa mede e reduz emissões, água e resíduos com metas reais?</span>
+          </div>
+          <div class="ficha-item">
+            <span class="ficha-value">02. Dignidade no Trabalho</span>
+            <span class="kpi-caption">Há segurança operacional, saúde integral e respeito à jornada e salários?</span>
+          </div>
+          <div class="ficha-item">
+            <span class="ficha-value">03. Diversidade e Direitos</span>
+            <span class="kpi-caption">Existem programas de inclusão (PcD, equidade, combate ao assédio) e compliance?</span>
+          </div>
+          <div class="ficha-item">
+            <span class="ficha-value">04. Propósito Técnico</span>
+            <span class="kpi-caption">Meu aprendizado técnico contribuirá para soluções mais limpas e justas?</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="sources-footer">
+      <span class="label">Fontes e Documentos de Referência</span>
+      <div>
+        Folder UFSC Blumenau “Onde a Engenharia e a Ética se Encontram” (Disciplina Ética, Direitos Humanos e Diversidade Sociocultural — Profª Azânia Mahin Romão Nogueira; autoria de Aline de Oliveira e Nathália Fernanda Maia Andrade Brandão) · Relatório de Sustentabilidade NETZSCH do Brasil · Relatório de Sustentabilidade Schulz S.A. · Relatório ESG Grupo WEG · Informativo ArcelorMittal na Comunidade (Vega e Tuper / Câmbio Verde) · Portal de Sustentabilidade Tupy S.A. · Catálogo Programa de Descarbonização High-Tech Low-Carbon Fiedler Automação Industrial.
+      </div>
+    </footer>
+
+  </div>
+
+  <api-shim></api-shim>
+
+  <script>
+    const COMPANIES = [
+      {
+        id: `texneo`,
+        area: `textil`,
+        areaLabel: `Área Têxtil`,
+        name: `Texneo`,
+        location: `Indaial / SC`,
+        summary: `Desenvolvimento de malhas com matérias-primas recicladas e renováveis, unindo tecnologia têxtil, saúde integral e bem-estar.`,
+        badges: [
+          { value: `ZDHC · OEKO-TEX`, label: `RCS e ABVTEX` },
+          { value: `GPTW`, label: `Great Place to Work` },
+          { value: `Relatório 2025`, label: `Benefícios e bem-estar` }
+        ],
+        ecology: `Desenvolvimento de malhas a partir de matérias-primas recicladas e renováveis, integrando tecnologia para reduzir o consumo de água, energia e produtos químicos. Compromisso validado pelas certificações ZDHC, OEKO-TEX, RCS e ABVTEX.`,
+        society: `Promoção de ações de inclusão e responsabilidade social ao longo da cadeia produtiva têxtil, priorizando materiais e processos industriais de menor impacto socioambiental.`,
+        workLife: `Certificação Great Place to Work (GPTW). Conforme o Relatório 2025, oferece Programa Estar Bem (psicologia, fisioterapia, nutrição e rodas de conversa), planos de saúde e odontológico, restaurante com nutricionista, auxílio-creche, licenças parentais estendidas, transporte fretado, auxílio-educação e participação nos resultados.`,
+        career: `Ambiente atrativo para engenheiros atuarem na criação e especificação de novos materiais têxteis sustentáveis e no redesenho de processos produtivos com menor carga química e hídrica.`,
+        chartMetric: null,
+        tags: [`economia_circular`, `saude_seguranca`, `cadeia_etica`]
+      },
+      {
+        id: `lunelli`,
+        area: `textil`,
+        areaLabel: `Área Têxtil`,
+        name: `Grupo Lunelli`,
+        location: `Guaramirim e unidades em SC`,
+        summary: `Gestão ambiental estruturada e rigor no controle hídrico, químico e de efluentes em tinturaria e estamparia.`,
+        badges: [
+          { value: `ISO 14001`, label: `Mantida desde 2006` },
+          { value: `ABVTEX Ouro`, label: `Ética na cadeia` },
+          { value: `Tinturaria SC`, label: `Controle hídrico e químico` }
+        ],
+        ecology: `Gestão ambiental consolidada com certificação ISO 14001 desde 2006. Atuação rigorosa no controle do consumo de água, tratamento de efluentes, gestão de resíduos e manejo seguro de produtos químicos industriais.`,
+        society: `Detentora do selo ABVTEX Ouro em suas unidades produtivas, atestando ética, rastreabilidade e boas condições de trabalho em toda a cadeia de fornecedores têxteis.`,
+        workLife: `Conformidade contínua com normas de saúde ocupacional e boas práticas trabalhistas auditadas periodicamente ao longo da operação industrial em Santa Catarina.`,
+        career: `Espaço estratégico para estudantes e engenheiros atuarem diretamente na otimização fabril e na redução de impactos ambientais nas etapas críticas de tinturaria, estamparia e fabricação de tecidos.`,
+        chartMetric: null,
+        tags: [`economia_circular`, `cadeia_etica`]
+      },
+      {
+        id: `karsten`,
+        area: `textil`,
+        areaLabel: `Área Têxtil`,
+        name: `Karsten S.A.`,
+        location: `Blumenau / SC`,
+        summary: `Referência em economia circular têxtil com certificação Lixo Zero e alto índice de desvio de resíduos de aterros.`,
+        badges: [
+          { value: `91,6%`, label: `Desvio de aterros (2024)` },
+          { value: `Lixo Zero`, label: `Certificação ambiental` },
+          { value: `Blumenau/SC`, label: `Economia circular fabril` }
+        ],
+        ecology: `Conquistou a certificação Lixo Zero e alcançou, em 2024, o marco de 91,6% de desvio de resíduos de aterros sanitários por meio de reaproveitamento contínuo. Investe constantemente em tecnologias para reduzir o consumo de água e energia.`,
+        society: `Redução expressiva do passivo de resíduos sólidos na região de Blumenau e fortalecimento da cultura industrial de economia circular e valorização de subprodutos.`,
+        workLife: `Operação orientada pela eficiência operacional e pelo gerenciamento avançado de materiais, promovendo ambientes produtivos organizados e tecnicamente estruturados.`,
+        career: `Cenário estratégico para atuar na otimização de processos produtivos e no desenvolvimento de soluções de engenharia voltadas à valorização de resíduos fabris.`,
+        chartMetric: { label: `Karsten · Desvio de aterros`, value: 91.6 },
+        tags: [`economia_circular`]
+      },
+      {
+        id: `malwee`,
+        area: `textil`,
+        areaLabel: `Área Têxtil`,
+        name: `Grupo Malwee`,
+        location: `Jaraguá do Sul / SC`,
+        summary: `Transparência corporativa desde 2014 e Plano ESG 2030 com metas mensuráveis de descarbonização têxtil.`,
+        badges: [
+          { value: `-42% GEE`, label: `Redução de emissões (2025)` },
+          { value: `Plano ESG 2030`, label: `Metas monitoradas` },
+          { value: `Desde 2014`, label: `Relatórios anuais` }
+        ],
+        ecology: `Operações guiadas pelo Plano ESG 2030 com investimentos direcionados à economia circular, redução do consumo de água e descarbonização, atingindo 42% de redução nas emissões de gases de efeito estufa (divulgado em 2025).`,
+        society: `Referência em transparência corporativa ao publicar relatórios anuais desde 2014 com indicadores auditáveis e iniciativas dedicadas à promoção de salário digno.`,
+        workLife: `Estrutura completa de benefícios: planos de saúde e odontológico, benefício para medicamentos, restaurante interno e/ou vale-alimentação, auxílio-creche e prêmio por produção.`,
+        career: `Vivência em uma indústria guiada por metas ambientais claras, mensuráveis e com monitoramento contínuo de indicadores ESG e descarbonização.`,
+        chartMetric: { label: `Malwee · Redução de GEE`, value: 42 },
+        tags: [`transparencia_clima`, `economia_circular`, `saude_seguranca`]
+      },
+      {
+        id: `tupy`,
+        area: `materiais`,
+        areaLabel: `Área de Materiais`,
+        name: `Tupy S.A.`,
+        location: `Joinville / SC`,
+        summary: `Fundição e ligas de alta tecnologia para mobilidade sustentável com preservação florestal e impacto social comunitário.`,
+        badges: [
+          { value: `ISO 14001`, label: `Desde 2001` },
+          { value: `5,2 mil ha`, label: `1,8 mi t CO₂ estocadas` },
+          { value: `Transformadores`, label: `Infraestrutura e saneamento` }
+        ],
+        ecology: `Certificada pela ISO 14001 desde 2001, mantém 5,2 mil hectares de florestas preservadas com 1,8 milhão de toneladas de CO₂ estocadas, além de desenvolver ligas metálicas e processos de fundição para mobilidade sustentável e coprodutos.`,
+        society: `Programa Transformadores Tupy mobiliza voluntariado em projetos de infraestrutura e saneamento básico comunitário, alinhando tecnologia industrial à resolução de desafios sociais.`,
+        workLife: `Publicação transparente de relatórios de igualdade salarial e disponibilização de canal independente de Ética e Integridade para colaboradores e parceiros.`,
+        career: `Atuação em componentes estruturais de engenharia, usinagem avançada, hidráulica, coprodutos e ecossistema de inovação aberta (ShiftT) voltado à transição da mobilidade.`,
+        chartMetric: null,
+        tags: [`transparencia_clima`, `diversidade_inclusao`, `inovacao_descarbonizacao`]
+      },
+      {
+        id: `arcelormittal`,
+        area: `materiais`,
+        areaLabel: `Área de Materiais`,
+        name: `ArcelorMittal (Vega & Tuper)`,
+        location: `São Francisco do Sul e São Bento do Sul / SC`,
+        summary: `Siderurgia de alta eficiência hídrica e circularidade (Vega) aliada à segurança exemplar e impacto social premiado (Tuper).`,
+        badges: [
+          { value: `98% / >98%`, label: `Água recirculada e resíduos (Vega)` },
+          { value: `ESG 2026`, label: `Prêmio Câmbio Verde (Tuper)` },
+          { value: `11 ONGs SC`, label: `Edital ArcelorMittal Investe` }
+        ],
+        ecology: `Unidade Vega opera com 98% da água recirculada no processo produtivo e mais de 98% dos resíduos reaproveitados. Unidade Tuper / São Bento do Sul patrocina o Programa Câmbio Verde (troca de recicláveis por alimentos da agricultura familiar), vencedor do Prêmio ESG 2026 em Economia Circular.`,
+        society: `Edital ArcelorMittal Investe apoia 11 ONGs em Santa Catarina; suporte contínuo a projetos de educação, saúde, esporte e cultura em São Francisco do Sul e Joinville, além do programa de visitas “Você na ArcelorMittal”.`,
+        workLife: `Unidade Tuper registrou mais de 1 ano sem acidentes com afastamento e conquistou o índice FIA 3 estrelas em logística, evidenciando segurança operacional e clima organizacional.`,
+        career: `Experiência em uma das mais modernas unidades de transformação de aço inteligente do mundo, com foco em processos metalúrgicos limpos, logística segura e economia circular.`,
+        chartMetric: { label: `ArcelorMittal Vega · Água recirculada`, value: 98 },
+        tags: [`economia_circular`, `saude_seguranca`]
+      },
+      {
+        id: `schulz`,
+        area: `materiais`,
+        areaLabel: `Área de Materiais`,
+        name: `Schulz S.A.`,
+        location: `Joinville / SC`,
+        summary: `100% de energia renovável, metalurgia circular em larga escala e forte investimento em saúde ocupacional e inclusão.`,
+        badges: [
+          { value: `100%`, label: `Energia elétrica renovável` },
+          { value: `95% / 83%`, label: `Areia recirculada e resíduos reciclados` },
+          { value: `-80% CO₂`, label: `Ligas Prêmio InovACIJ` }
+        ],
+        ecology: `100% de energia elétrica renovável; 83% dos resíduos reciclados ou reutilizados; 95% da areia de moldagem recirculada (47 mil t/ano); 7,8 mil t/ano de cavacos metálicos briquetados retornando à fundição; 33% das embalagens via logística reversa e ligas metálicas com 80% menos CO₂ (Prêmio InovACIJ).`,
+        society: `Parcerias com cooperativas sociais para reaproveitamento de uniformes e lonas, +R$ 1,1 milhão em educação corporativa e diretrizes de conduta ética e direitos humanos alinhadas ao padrão GRI.`,
+        workLife: `R$ 24,2 milhões investidos em saúde ocupacional; 82,35% de promoção interna de líderes (Programa Procres); Programa PertenSer com acessibilidade em Libras, inclusão de PCDs e desenvolvimento de lideranças femininas.`,
+        career: `Empresa reconhecida por ACIJ, IEL, Grupo NSC e ThinkWork Lab em inovação de produtos e processos, automação, transformação digital e fundição de baixo carbono.`,
+        chartMetric: { label: `Schulz · Energia elétrica renovável`, value: 100 },
+        tags: [`transparencia_clima`, `economia_circular`, `saude_seguranca`, `diversidade_inclusao`, `inovacao_descarbonizacao`]
+      },
+      {
+        id: `weg`,
+        area: `automacao`,
+        areaLabel: `Controle e Automação`,
+        name: `WEG`,
+        location: `Jaraguá do Sul / SC`,
+        summary: `Soluções globais em eletrificação e eficiência energética com alta reciclabilidade, acessibilidade PcD e governança ética.`,
+        badges: [
+          { value: `98%`, label: `Reciclabilidade média` },
+          { value: `68 mil t/ano`, label: `Sucatas reusadas` },
+          { value: `W80 AXgen`, label: `Motores ultraeficientes + EPD` }
+        ],
+        ecology: `Motores W80 AXgen ultraeficientes e software WEG SEE+ de eficiência energética; 98% de reciclabilidade média apoiada por Declarações Ambientais de Produto (EPD); reuso de 68 mil toneladas de sucatas ao ano e programa de logística reversa (Plano de Troca).`,
+        society: `Programa WEG de Fornecedores Sustentáveis, adesão à Declaração Universal dos Direitos Humanos da ONU e OIT, além de adesão ao Movimento Mulher 360, Jornada Agosto Lilás e Violência Sexual Zero.`,
+        workLife: `39.000 vidas assistidas entre titulares e dependentes; 5ª posição global no Índice de Resiliência Corporativa 2.0 (AON); Programa DT-PcD de desenvolvimento e retenção de talentos com deficiência e Programa Protagonistas do Futuro – Elas na STEM.`,
+        career: `Pós-graduação In Company (Produção e Metalurgia), Academia de Lideranças, Plano de Sucessão e atuação em sistemas motrizes, automação, digitalização e transição energética.`,
+        chartMetric: { label: `WEG · Reciclabilidade média`, value: 98 },
+        tags: [`transparencia_clima`, `economia_circular`, `diversidade_inclusao`, `cadeia_etica`, `inovacao_descarbonizacao`]
+      },
+      {
+        id: `netzsch`,
+        area: `automacao`,
+        areaLabel: `Controle e Automação`,
+        name: `Netzsch do Brasil`,
+        location: `Pomerode / SC`,
+        summary: `Líder em bombeamento de fluidos complexos com gestão hídrica premiada, logística reversa e longevidade nas carreiras.`,
+        badges: [
+          { value: `1,2 mi L/ano`, label: `Economia na ETE própria` },
+          { value: `GPTW 4x`, label: `Consecutivos (>9 anos casa)` },
+          { value: `ISO 14001`, label: `Desde 2021 · Fritz Müller` }
+        ],
+        ecology: `ISO 14001 desde 2021; Estação de Tratamento de Efluentes (ETE) própria economizando 1,2 milhão de litros de água/ano; recuperação da mata ciliar do Rio do Testo (Prêmio Fritz Müller); eliminação de 192 mil copos descartáveis; logística reversa de estatores e tungstênio; meta de -3,5% CO₂/ano até neutralidade em 2045.`,
+        society: `Doação e recondicionamento de eletroeletrônicos para projeto de informática educativa, ações comunitárias e políticas rigorosas contra trabalho escravo e infantil na cadeia de fornecedores.`,
+        workLife: `Certificada GPTW por 4 anos consecutivos com tempo médio de casa superior a 9 anos; Programa de Compliance pioneiro com Dia do Compliance, treinamento em LGPD e Canal de Denúncias.`,
+        career: `Engenharia aplicada a sistemas de dosagem, trituradores e bombas de deslocamento positivo (NEMO®, TORNADO®, NOTOS®, PERIPRO®) em setores como meio ambiente, energia e saneamento.`,
+        chartMetric: null,
+        tags: [`economia_circular`, `saude_seguranca`, `cadeia_etica`]
+      },
+      {
+        id: `fiedler`,
+        area: `automacao`,
+        areaLabel: `Controle e Automação`,
+        name: `Fiedler Automação Industrial`,
+        location: `Blumenau / SC`,
+        summary: `Mais de 40 anos integrando automação e auditorias energéticas de campo para descarbonização industrial real.`,
+        badges: [
+          { value: `HTLC`, label: `High-Tech Low-Carbon` },
+          { value: `BombAudit`, label: `Auditoria de bombeamento` },
+          { value: `auditAr`, label: `Ar comprimido, vapor e CO₂` }
+        ],
+        ecology: `Programa de Descarbonização High-Tech Low-Carbon (HTLC), com auditorias energéticas especializadas BombAudit e auditAr que mapeiam consumidores de energia elétrica, bombeamento, linhas de vapor e ar comprimido para cortar desperdícios e emissões de CO₂.`,
+        society: `Atuação de mais de 40 anos a partir de Blumenau (SC) impulsionando o crescimento produtivo e ambientalmente responsável da indústria brasileira.`,
+        workLife: `Soluções em instrumentação, controle de fluidos, processos sanitários e pneumática que elevam a segurança operacional e reduzem falhas críticas em planta.`,
+        career: `Aprendizado prático de engenharia de controle e automação aplicada diretamente em diagnósticos energéticos em campo, eficiência de utilidades industriais e descarbonização.`,
+        chartMetric: null,
+        tags: [`inovacao_descarbonizacao`]
+      }
+    ];
+
+    const CRITERIA_LIST = [
+      {
+        id: `transparencia_clima`,
+        title: `Transparência e Metas Climáticas Mensuráveis`,
+        desc: `Relatórios de sustentabilidade recorrentes, inventários de emissões e metas públicas de descarbonização (ex.: Malwee -42% GEE, WEG, Schulz, Tupy).`
+      },
+      {
+        id: `economia_circular`,
+        title: `Economia Circular, Água e Logística Reversa`,
+        desc: `Reuso de sucatas, recirculação hídrica e desvio de aterros (ex.: Karsten 91,6%, ArcelorMittal Vega 98%, Schulz 95% areia, Netzsch ETE).`
+      },
+      {
+        id: `saude_seguranca`,
+        title: `Saúde Integral, Segurança e Clima Humano`,
+        desc: `Baixos índices de acidentes, cuidado com saúde mental e física e reconhecimento dos colaboradores (ex.: Texneo Estar Bem, Netzsch GPTW, Tuper, Schulz).`
+      },
+      {
+        id: `diversidade_inclusao`,
+        title: `Diversidade, Equidade e Inclusão (PcD, Libras, STEM)`,
+        desc: `Programas estruturados de inclusão, equidade salarial e formação feminina em engenharia (ex.: WEG Elas na STEM / DT-PcD, Schulz PertenSer, Tupy).`
+      },
+      {
+        id: `cadeia_etica`,
+        title: `Ética na Cadeia Produtiva e Direitos Humanos`,
+        desc: `Auditoria de fornecedores, selos trabalhistas e canais ativos de compliance (ex.: Lunelli ABVTEX Ouro, Texneo, WEG OIT/ONU, Netzsch).`
+      },
+      {
+        id: `inovacao_descarbonizacao`,
+        title: `Inovação Tecnológica para Descarbonização`,
+        desc: `Aplicação direta de engenharia em motores eficientes, ligas de baixo carbono e auditorias energéticas (ex.: Fiedler HTLC, WEG, Schulz, Tupy).`
+      }
+    ];
+
+    const appState = {
+      areaFilter: `todas`,
+      searchQuery: ``,
+      savedOnly: false,
+      expandedIds: [`karsten`, `schulz`, `weg`],
+      savedIds: [],
+      checkedCriteria: []
+    };
+
+    let esgChart = null;
+    let isInitialized = false;
+
+    function getTokenValue(varName) {
+      return getComputedStyle(document.documentElement).getPropertyValue(varName).trim();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`);
+    }
+
+    function getFilteredCompanies() {
+      const q = appState.searchQuery.trim().toLowerCase();
+      return COMPANIES.filter(function(c) {
+        if (appState.areaFilter !== `todas` && c.area !== appState.areaFilter) {
+          return false;
+        }
+        if (appState.savedOnly && appState.savedIds.indexOf(c.id) === -1) {
+          return false;
+        }
+        if (q.length > 0) {
+          const hay = [
+            c.name,
+            c.areaLabel,
+            c.location,
+            c.summary,
+            c.ecology,
+            c.society,
+            c.workLife,
+            c.career,
+            c.badges.map(function(b) { return b.value + ` ` + b.label; }).join(` `)
+          ].join(` `).toLowerCase();
+          if (hay.indexOf(q) === -1) {
+            return false;
+          }
+        }
+        return true;
+      });
+    }
+
+    function getAreaPillClass(area) {
+      if (area === `textil`) return `tag-pill tag-pill--green`;
+      if (area === `materiais`) return `tag-pill tag-pill--steel`;
+      return `tag-pill`;
+    }
+
+    function renderFilterButtons() {
+      const areas = [`todas`, `textil`, `materiais`, `automacao`];
+      areas.forEach(function(area) {
+        const btn = document.getElementById(`filter-` + area);
+        if (!btn) return;
+        if (appState.areaFilter === area) {
+          btn.classList.add(`is-active`);
+        } else {
+          btn.classList.remove(`is-active`);
+        }
+      });
+
+      const savedBtn = document.getElementById(`btn-saved-only`);
+      if (savedBtn) {
+        if (appState.savedOnly) {
+          savedBtn.classList.add(`btn--saved-active`);
+          savedBtn.classList.remove(`btn--ghost`);
+        } else {
+          savedBtn.classList.remove(`btn--saved-active`);
+          savedBtn.classList.add(`btn--ghost`);
+        }
+      }
+
+      const savedBadge = document.getElementById(`saved-count-badge`);
+      if (savedBadge) {
+        savedBadge.textContent = String(appState.savedIds.length);
+      }
+
+      const filtered = getFilteredCompanies();
+      const counterEl = document.getElementById(`results-counter`);
+      if (counterEl) {
+        counterEl.textContent = `Exibindo ` + filtered.length + ` de ` + COMPANIES.length + ` empresas`;
+      }
+
+      const toggleAllBtn = document.getElementById(`btn-toggle-all`);
+      if (toggleAllBtn) {
+        const allVisibleExpanded = filtered.length > 0 && filtered.every(function(c) {
+          return appState.expandedIds.indexOf(c.id) !== -1;
+        });
+        toggleAllBtn.textContent = allVisibleExpanded ? `Recolher todos` : `Expandir todos`;
+      }
+    }
+
+    function renderCompanyCards() {
+      const grid = document.getElementById(`companies-grid`);
+      if (!grid) return;
+
+      const filtered = getFilteredCompanies();
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="empty-state" style="grid-column: 1 / -1;">
+            <span class="label">Nenhum resultado encontrado</span>
+            <p style="margin: 0;">Nenhuma empresa corresponde ao filtro de área, busca ou filtro de salvas atual.</p>
+            <div>
+              <button type="button" class="btn btn--secondary" onclick="clearSearchAndFilters()">Mostrar todas as 10 empresas</button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(function(c) {
+        const isExpanded = appState.expandedIds.indexOf(c.id) !== -1;
+        const isSaved = appState.savedIds.indexOf(c.id) !== -1;
+        const badgesHtml = c.badges.map(function(b) {
+          return `
+            <div class="stat-badge">
+              <span class="stat-badge-value">${escapeHtml(b.value)}</span>
+              <span class="stat-badge-label">${escapeHtml(b.label)}</span>
+            </div>
+          `;
+        }).join(``);
+
+        return `
+          <article class="company-card" data-area="${escapeHtml(c.area)}" id="card-${escapeHtml(c.id)}">
+            <div class="card-wrapper">
+              <div class="card-top-bar">
+                <div class="card-meta-left">
+                  <span class="${getAreaPillClass(c.area)}">${escapeHtml(c.areaLabel)}</span>
+                  <span class="card-location">
+                    <i data-lucide="map-pin" width="13" height="13" aria-hidden="true"></i>
+                    ${escapeHtml(c.location)}
+                  </span>
+                </div>
+                <button type="button" class="bookmark-btn ${isSaved ? `is-saved` : ``}" onclick="toggleSaveCompany('${escapeHtml(c.id)}')" aria-pressed="${isSaved ? `true` : `false`}">
+                  <i data-lucide="${isSaved ? `bookmark-check` : `bookmark`}" width="14" height="14" aria-hidden="true"></i>
+                  <span>${isSaved ? `Salva` : `Salvar`}</span>
+                </button>
+              </div>
+
+              <div>
+                <h3 class="company-name">${escapeHtml(c.name)}</h3>
+                <p class="company-summary" style="margin-top: var(--space-xs);">${escapeHtml(c.summary)}</p>
+              </div>
+
+              <div class="stat-badges-grid">
+                ${badgesHtml}
+              </div>
+
+              <button type="button" class="expand-toggle" onclick="toggleCardDetails('${escapeHtml(c.id)}')" aria-expanded="${isExpanded ? `true` : `false`}" aria-controls="details-${escapeHtml(c.id)}">
+                <span>${isExpanded ? `Recolher dossiê ESG & Carreira` : `Explorar 4 pilares (Ecologia, Sociedade, Qualidade de Vida e Carreira)`}</span>
+                <i data-lucide="${isExpanded ? `chevron-up` : `chevron-down`}" width="18" height="18" aria-hidden="true"></i>
+              </button>
+
+              <div id="details-${escapeHtml(c.id)}" class="card-details ${isExpanded ? `is-open` : ``}">
+                <div class="pillar-box">
+                  <div class="pillar-head pillar-head--eco">
+                    <i data-lucide="leaf" width="14" height="14" aria-hidden="true"></i>
+                    <span>Ecologia</span>
+                  </div>
+                  <p class="pillar-text">${escapeHtml(c.ecology)}</p>
+                </div>
+
+                <div class="pillar-box">
+                  <div class="pillar-head pillar-head--soc">
+                    <i data-lucide="users" width="14" height="14" aria-hidden="true"></i>
+                    <span>Sociedade</span>
+                  </div>
+                  <p class="pillar-text">${escapeHtml(c.society)}</p>
+                </div>
+
+                <div class="pillar-box">
+                  <div class="pillar-head pillar-head--life">
+                    <i data-lucide="shield-check" width="14" height="14" aria-hidden="true"></i>
+                    <span>Qualidade de Vida</span>
+                  </div>
+                  <p class="pillar-text">${escapeHtml(c.workLife)}</p>
+                </div>
+
+                <div class="pillar-box">
+                  <div class="pillar-head pillar-head--career">
+                    <i data-lucide="briefcase" width="14" height="14" aria-hidden="true"></i>
+                    <span>Carreira do Engenheiro</span>
+                  </div>
+                  <p class="pillar-text">${escapeHtml(c.career)}</p>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join(``);
+    }
+
+    function renderComparisonTable() {
+      const tbody = document.getElementById(`comparison-tbody`);
+      if (!tbody) return;
+
+      const filtered = getFilteredCompanies();
+      if (filtered.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="5">Nenhuma empresa selecionada no filtro atual.</td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(function(c) {
+        const isSaved = appState.savedIds.indexOf(c.id) !== -1;
+        return `
+          <tr class="${isSaved ? `is-selected-row` : ``}">
+            <td><strong>${escapeHtml(c.name)}</strong><br><span class="mono-cell">${escapeHtml(c.location)}</span></td>
+            <td><span class="${getAreaPillClass(c.area)}">${escapeHtml(c.areaLabel)}</span></td>
+            <td>${escapeHtml(c.badges[0].value)} — ${escapeHtml(c.badges[0].label)}</td>
+            <td>${escapeHtml(c.badges[1].value)} — ${escapeHtml(c.badges[1].label)}</td>
+            <td>${escapeHtml(c.career)}</td>
+          </tr>
+        `;
+      }).join(``);
+    }
+
+    function renderCriteriaSection() {
+      const container = document.getElementById(`criteria-container`);
+      if (container) {
+        container.innerHTML = CRITERIA_LIST.map(function(item) {
+          const isChecked = appState.checkedCriteria.indexOf(item.id) !== -1;
+          return `
+            <label class="criteria-item ${isChecked ? `is-checked` : ``}" for="crit-${escapeHtml(item.id)}">
+              <input type="checkbox" class="criteria-checkbox" id="crit-${escapeHtml(item.id)}" ${isChecked ? `checked` : ``} onchange="toggleCriterion('${escapeHtml(item.id)}')">
+              <span>
+                <span class="criteria-title">${escapeHtml(item.title)}</span>
+                <span class="criteria-desc">${escapeHtml(item.desc)}</span>
+              </span>
+            </label>
+          `;
+        }).join(``);
+      }
+
+      const critCountEl = document.getElementById(`criteria-count-val`);
+      if (critCountEl) {
+        critCountEl.textContent = appState.checkedCriteria.length + ` / ` + CRITERIA_LIST.length;
+      }
+
+      const savedCountEl = document.getElementById(`saved-count-val`);
+      if (savedCountEl) {
+        savedCountEl.textContent = String(appState.savedIds.length);
+      }
+
+      const matchContainer = document.getElementById(`recommended-matches`);
+      if (matchContainer) {
+        if (appState.checkedCriteria.length === 0) {
+          matchContainer.innerHTML = `
+            <div class="match-item">
+              <span>Marque ao menos um critério ao lado para ver as empresas com maior aderência.</span>
+            </div>
+          `;
+        } else {
+          const scored = COMPANIES.map(function(c) {
+            const hits = c.tags.filter(function(t) {
+              return appState.checkedCriteria.indexOf(t) !== -1;
+            }).length;
+            return { company: c, hits: hits };
+          }).filter(function(entry) {
+            return entry.hits > 0;
+          }).sort(function(a, b) {
+            return b.hits - a.hits;
+          }).slice(0, 5);
+
+          if (scored.length === 0) {
+            matchContainer.innerHTML = `
+              <div class="match-item">
+                <span>Nenhuma correspondência direta para a combinação atual.</span>
+              </div>
+            `;
+          } else {
+            matchContainer.innerHTML = scored.map(function(entry) {
+              return `
+                <div class="match-item">
+                  <div>
+                    <strong>${escapeHtml(entry.company.name)}</strong>
+                    <span class="label" style="margin-top: 2px;">${escapeHtml(entry.company.areaLabel)} · ${escapeHtml(entry.company.location)}</span>
+                  </div>
+                  <span class="tag-pill">${entry.hits} / ${appState.checkedCriteria.length}</span>
+                </div>
+              `;
+            }).join(``);
+          }
+        }
+      }
+    }
+
+    function renderChart() {
+      const canvas = document.getElementById(`esg-metrics-chart`);
+      if (!canvas || typeof Chart === `undefined`) return;
+
+      const blue = getTokenValue(`--data-1`);
+      const green = getTokenValue(`--tertiary`);
+      const teal = getTokenValue(`--data-3`);
+      const textInk = getTokenValue(`--on-surface`);
+      const mutedInk = getTokenValue(`--on-surface-variant`);
+      const gridColor = getTokenValue(`--outline-variant`);
+      const surfaceBg = getTokenValue(`--background`);
+      const labelFont = getTokenValue(`--font-label`);
+
+      const chartItems = [
+        { area: `materiais`, label: `Schulz (Energia renovável)`, value: 100, color: teal },
+        { area: `materiais`, label: `ArcelorMittal Vega (Água recirc.)`, value: 98, color: teal },
+        { area: `automacao`, label: `WEG (Reciclabilidade média)`, value: 98, color: blue },
+        { area: `materiais`, label: `Schulz (Areia recirculada)`, value: 95, color: teal },
+        { area: `textil`, label: `Karsten (Desvio de aterros)`, value: 91.6, color: green },
+        { area: `materiais`, label: `Schulz (Resíduos reciclados)`, value: 83, color: teal },
+        { area: `materiais`, label: `Schulz (Ligas menos CO₂)`, value: 80, color: teal },
+        { area: `textil`, label: `Malwee (Redução de GEE)`, value: 42, color: green }
+      ];
+
+      const activeItems = appState.areaFilter === `todas`
+        ? chartItems
+        : chartItems.filter(function(item) { return item.area === appState.areaFilter; });
+
+      const displayItems = activeItems.length > 0 ? activeItems : chartItems;
+
+      if (esgChart) {
+        esgChart.destroy();
+      }
+
+      esgChart = new Chart(canvas.getContext(`2d`), {
+        type: `bar`,
+        data: {
+          labels: displayItems.map(function(d) { return d.label; }),
+          datasets: [{
+            label: `Índice divulgado (%)`,
+            data: displayItems.map(function(d) { return d.value; }),
+            backgroundColor: displayItems.map(function(d) { return d.color; }),
+            borderRadius: 0,
+            barThickness: 18
+          }]
+        },
+        options: {
+          indexAxis: `y`,
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              backgroundColor: surfaceBg,
+              titleColor: textInk,
+              bodyColor: textInk,
+              borderColor: gridColor,
+              borderWidth: 1,
+              cornerRadius: 0,
+              callbacks: {
+                label: function(ctx) {
+                  return ` ` + ctx.parsed.x + `%`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              min: 0,
+              max: 105,
+              grid: { color: gridColor },
+              ticks: {
+                color: mutedInk,
+                font: { family: labelFont, size: 11 },
+                callback: function(val) { return val + `%`; }
+              }
+            },
+            y: {
+              grid: { display: false },
+              ticks: {
+                color: textInk,
+                font: { family: labelFont, size: 11 }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    function refreshIcons() {
+      if (typeof lucide !== `undefined` && lucide.createIcons) {
+        lucide.createIcons();
+      }
+    }
+
+    function renderAll() {
+      renderFilterButtons();
+      renderCompanyCards();
+      renderComparisonTable();
+      renderCriteriaSection();
+      renderChart();
+      refreshIcons();
+    }
+
+    async function persistState() {
+      if (!isInitialized) return;
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState({
+            areaFilter: appState.areaFilter,
+            searchQuery: appState.searchQuery,
+            savedOnly: appState.savedOnly,
+            expandedIds: appState.expandedIds,
+            savedIds: appState.savedIds,
+            checkedCriteria: appState.checkedCriteria
+          });
+        } catch (err) {
+          /* Ignore transient storage failure */
+        }
+      }
+    }
+
+    function setAreaFilter(area) {
+      appState.areaFilter = area;
+      renderAll();
+      persistState();
+    }
+
+    function handleSearchInput(val) {
+      appState.searchQuery = val;
+      renderFilterButtons();
+      renderCompanyCards();
+      renderComparisonTable();
+      refreshIcons();
+      persistState();
+    }
+
+    function toggleSavedOnly() {
+      appState.savedOnly = !appState.savedOnly;
+      renderAll();
+      persistState();
+    }
+
+    function clearSearchAndFilters() {
+      appState.areaFilter = `todas`;
+      appState.searchQuery = ``;
+      appState.savedOnly = false;
+      const searchEl = document.getElementById(`search-input`);
+      if (searchEl) searchEl.value = ``;
+      renderAll();
+      persistState();
+    }
+
+    function toggleCardDetails(id) {
+      const idx = appState.expandedIds.indexOf(id);
+      if (idx === -1) {
+        appState.expandedIds.push(id);
+      } else {
+        appState.expandedIds.splice(idx, 1);
+      }
+      renderFilterButtons();
+      renderCompanyCards();
+      refreshIcons();
+      persistState();
+    }
+
+    function toggleExpandAll() {
+      const filtered = getFilteredCompanies();
+      const allExpanded = filtered.length > 0 && filtered.every(function(c) {
+        return appState.expandedIds.indexOf(c.id) !== -1;
+      });
+      if (allExpanded) {
+        filtered.forEach(function(c) {
+          const idx = appState.expandedIds.indexOf(c.id);
+          if (idx !== -1) appState.expandedIds.splice(idx, 1);
+        });
+      } else {
+        filtered.forEach(function(c) {
+          if (appState.expandedIds.indexOf(c.id) === -1) {
+            appState.expandedIds.push(c.id);
+          }
+        });
+      }
+      renderFilterButtons();
+      renderCompanyCards();
+      refreshIcons();
+      persistState();
+    }
+
+    function toggleSaveCompany(id) {
+      const idx = appState.savedIds.indexOf(id);
+      if (idx === -1) {
+        appState.savedIds.push(id);
+      } else {
+        appState.savedIds.splice(idx, 1);
+      }
+      renderFilterButtons();
+      renderCompanyCards();
+      renderComparisonTable();
+      renderCriteriaSection();
+      refreshIcons();
+      persistState();
+    }
+
+    function toggleCriterion(id) {
+      const idx = appState.checkedCriteria.indexOf(id);
+      if (idx === -1) {
+        appState.checkedCriteria.push(id);
+      } else {
+        appState.checkedCriteria.splice(idx, 1);
+      }
+      renderCriteriaSection();
+      persistState();
+    }
+
+    function showPlannerFeedback(text) {
+      const el = document.getElementById(`planner-feedback`);
+      if (!el) return;
+      el.textContent = text;
+      el.classList.add(`is-visible`);
+    }
+
+    function exportStudentGuide() {
+      const savedCompanies = COMPANIES.filter(function(c) {
+        return appState.savedIds.indexOf(c.id) !== -1;
+      });
+      const chosenCriteria = CRITERIA_LIST.filter(function(item) {
+        return appState.checkedCriteria.indexOf(item.id) !== -1;
+      });
+
+      const lines = [
+        `UFSC BLUMENAU - ONDE A ENGENHARIA E A ÉTICA SE ENCONTRAM`,
+        `Guia Personalizado de Estágios`,
+        `===========================================================`,
+        ``,
+        `CRITÉRIOS ÉTICOS SELECIONADOS (${chosenCriteria.length}):`
+      ];
+
+      if (chosenCriteria.length === 0) {
+        lines.push(`- Nenhum critério marcado ainda.`);
+      } else {
+        chosenCriteria.forEach(function(item) {
+          lines.push(`- ` + item.title + `: ` + item.desc);
+        });
+      }
+
+      lines.push(``);
+      lines.push(`EMPRESAS SALVAS PARA CANDIDATURA (${savedCompanies.length}):`);
+      if (savedCompanies.length === 0) {
+        lines.push(`- Nenhuma empresa salva ainda.`);
+      } else {
+        savedCompanies.forEach(function(c) {
+          lines.push(`* ` + c.name + ` (` + c.areaLabel + ` - ` + c.location + `)`);
+          lines.push(`  Ecologia: ` + c.ecology);
+          lines.push(`  Carreira: ` + c.career);
+        });
+      }
+
+      const content = lines.join(`\n`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `meu_roteiro_estagio_ufsc.txt`
+        });
+        showPlannerFeedback(`Roteiro exportado com ` + savedCompanies.length + ` empresa(s) salva(s) e ` + chosenCriteria.length + ` critério(s).`);
+      } else {
+        showPlannerFeedback(`Resumo pronto: ` + savedCompanies.length + ` empresa(s) salva(s) e ` + chosenCriteria.length + ` critério(s) selecionado(s).`);
+      }
+    }
+
+    function resetPlanner(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Confirmar limpeza`;
+        showPlannerFeedback(`Clique novamente em "Confirmar limpeza" para zerar critérios e empresas salvas.`);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Limpar escolhas`;
+      appState.savedIds = [];
+      appState.checkedCriteria = [];
+      appState.savedOnly = false;
+      renderAll();
+      persistState();
+      showPlannerFeedback(`Critérios e empresas salvas foram redefinidos.`);
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (typeof saved.areaFilter === `string`) appState.areaFilter = saved.areaFilter;
+            if (typeof saved.searchQuery === `string`) appState.searchQuery = saved.searchQuery;
+            if (typeof saved.savedOnly === `boolean`) appState.savedOnly = saved.savedOnly;
+            if (Array.isArray(saved.expandedIds)) appState.expandedIds = saved.expandedIds;
+            if (Array.isArray(saved.savedIds)) appState.savedIds = saved.savedIds;
+            if (Array.isArray(saved.checkedCriteria)) appState.checkedCriteria = saved.checkedCriteria;
+          }
+        } catch (err) {
+          /* Fall back to defaults */
+        }
+      }
+
+      const searchEl = document.getElementById(`search-input`);
+      if (searchEl) {
+        searchEl.value = appState.searchQuery;
+      }
+
+      isInitialized = true;
+      renderAll();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
